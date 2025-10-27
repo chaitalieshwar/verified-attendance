@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<!-- saved from url=(0152)https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/3be6c4a631a1761b295e8f11950b1213/cd892172-c738-4908-801b-5b62266ec0a9/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proof-of-Attendance Verification System</title>
+    <link rel="stylesheet" href="./index_files/style.css">
+    <script src="./index_files/chart.js.download"></script>
+<link type="text/css" rel="stylesheet" href="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/css/mcafee_fonts.css"></head>
+<body>
+    <!-- Home/Landing Page -->
+    <div id="homePage" class="page active">
+        <div class="container">
+            <header class="hero">
+                <div class="hero-badge">🔒 Blockchain Secured</div>
+                <h1 class="hero-title">Proof-of-Attendance Verification System</h1>
+                <p class="hero-subtitle">Blockchain + Biometrics + Multi-Layer Security</p>
+                <p class="hero-description">
+                    A tamper-proof, proxy-proof attendance system that ensures students are physically present
+                    using advanced biometric verification, blockchain ledger, and multi-layer security protocols.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="navigateTo(&#39;studentPage&#39;)" fdprocessedid="7ovge9">🎓 Student Login</button>
+                    <button class="btn btn-secondary" onclick="navigateTo(&#39;adminPage&#39;)" fdprocessedid="ix6c2i">👨‍🏫 Admin/Teacher Portal</button>
+                </div>
+                <button class="btn btn-outline" onclick="navigateTo(&#39;securityPage&#39;)" fdprocessedid="c1nm7">🛡️ How Security Works</button>
+            </header>
+
+            <section class="features">
+                <h2 class="section-title">5 Layers of Security</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">👆</div>
+                        <h3>Biometric Authentication</h3>
+                        <p>Face or fingerprint verification ensures only the registered student can mark attendance</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Dynamic QR Codes</h3>
+                        <p>QR codes expire every 30 seconds with cryptographic nonces to prevent sharing</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📡</div>
+                        <h3>Bluetooth Proximity</h3>
+                        <p>BLE beacon detection ensures student is within classroom range</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📍</div>
+                        <h3>GPS Geofencing</h3>
+                        <p>Location verification with mock location detection prevents GPS spoofing</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔗</div>
+                        <h3>Blockchain Ledger</h3>
+                        <p>Immutable records on blockchain ensure transparency and prevent tampering</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentPage" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Student Dashboard</h1>
+                    <p class="user-name">Welcome, Demo Student</p>
+                </div>
+                <button class="btn btn-outline" onclick="navigateTo(&#39;homePage&#39;)">← Logout</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Mark Attendance Section -->
+                <div class="card card-highlight">
+                    <h2>📱 Mark Attendance</h2>
+                    <p class="card-description">Scan the QR code displayed in your classroom to mark your attendance</p>
+                    <button class="btn btn-primary btn-large" onclick="startQRScan()">🎯 Scan QR Code</button>
+                    <div class="device-status">
+                        <div class="status-item">
+                            <span class="status-label">Device Status:</span>
+                            <span class="status-badge status-success">✓ Verified</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">Biometric:</span>
+                            <span class="status-badge status-success">✓ Active</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Device Info -->
+                <div class="card">
+                    <h2>📱 Device Info</h2>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <span class="info-label">Registered Device:</span>
+                            <span class="info-value">Samsung Galaxy S21</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Device Hash:</span>
+                            <span class="info-value hash">0xf3e9d8c7b6a5...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Last Sync:</span>
+                            <span class="info-value">Just now</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance History -->
+            <div class="card">
+                <h2>📊 My Attendance History</h2>
+                <div class="table-container">
+                    <table class="attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Course</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Blockchain TX</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentAttendanceHistory">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin/Teacher Dashboard -->
+    <div id="adminPage" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <div>
+                    <h1>Teacher Portal</h1>
+                    <p class="user-name">Prof. John Anderson</p>
+                </div>
+                <button class="btn btn-outline" onclick="navigateTo(&#39;homePage&#39;)">← Logout</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Generate Session -->
+                <div class="card card-highlight">
+                    <h2>🎯 Generate Attendance Session</h2>
+                    <div class="form-group">
+                        <label class="form-label">Course</label>
+                        <select class="form-control" id="courseSelect">
+                            <option value="CS301">CS301 - Data Structures</option>
+                            <option value="CS402">CS402 - Blockchain Technology</option>
+                            <option value="CS505">CS505 - Mobile App Development</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Session Duration: <span id="durationValue">30</span> minutes</label>
+                        <input type="range" class="slider" id="durationSlider" min="15" max="60" value="30" step="5">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-control" value="Main Building - Room 305" readonly="">
+                    </div>
+                    <button class="btn btn-primary btn-large" onclick="startSession()">🚀 Start Attendance Session</button>
+                </div>
+
+                <!-- Today's Sessions -->
+                <div class="card">
+                    <h2>📅 Today's Sessions</h2>
+                    <div class="session-list" id="todaysSessions">
+                        <div class="session-item">
+                            <div class="session-time">09:00 - 10:00 AM</div>
+                            <div class="session-course">CS301 - Data Structures</div>
+                            <div class="session-stats">42/45 students</div>
+                            <span class="status-badge status-success">Completed</span>
+                        </div>
+                        <div class="session-item">
+                            <div class="session-time">11:00 - 12:00 PM</div>
+                            <div class="session-course">CS402 - Blockchain Technology</div>
+                            <div class="session-stats">35/38 students</div>
+                            <span class="status-badge status-success">Completed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics -->
+            <div class="card">
+                <h2>📈 Attendance Analytics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">45</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">92%</div>
+                        <div class="stat-label">Today's Rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">3</div>
+                        <div class="stat-label">Fraud Blocked</div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="attendanceChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Blockchain Ledger -->
+            <div class="card">
+                <h2>🔗 Blockchain Ledger Viewer</h2>
+                <div class="table-container">
+                    <table class="attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Timestamp</th>
+                                <th>Transaction Hash</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="blockchainRecords">
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Demonstration Page -->
+    <div id="securityPage" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>🛡️ Security Demonstration</h1>
+                <button class="btn btn-outline" onclick="navigateTo(&#39;homePage&#39;)">← Back to Home</button>
+            </div>
+
+            <div class="security-intro">
+                <p>See how our multi-layer security system blocks every type of attendance fraud. Click "Try Attack" to simulate each scenario.</p>
+            </div>
+
+            <div class="security-scenarios" id="securityScenarios">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Scanner Overlay -->
+    <div id="qrScanOverlay" class="overlay">
+        <div class="overlay-content">
+            <div class="scanner-frame">
+                <div class="scanner-line"></div>
+                <div class="scanner-corner tl"></div>
+                <div class="scanner-corner tr"></div>
+                <div class="scanner-corner bl"></div>
+                <div class="scanner-corner br"></div>
+            </div>
+            <h2>Scanning QR Code...</h2>
+            <div class="validation-steps" id="validationSteps">
+                <div class="validation-step pending" data-step="qr">
+                    <span class="validation-icon">⏳</span>
+                    <span class="validation-text">QR Code Valid</span>
+                </div>
+                <div class="validation-step pending" data-step="biometric">
+                    <span class="validation-icon">⏳</span>
+                    <span class="validation-text">Biometric Verified</span>
+                </div>
+                <div class="validation-step pending" data-step="location">
+                    <span class="validation-icon">⏳</span>
+                    <span class="validation-text">Location Confirmed</span>
+                </div>
+                <div class="validation-step pending" data-step="ble">
+                    <span class="validation-icon">⏳</span>
+                    <span class="validation-text">BLE Beacon Detected</span>
+                </div>
+                <div class="validation-step pending" data-step="device">
+                    <span class="validation-icon">⏳</span>
+                    <span class="validation-text">Device Validated</span>
+                </div>
+            </div>
+            <div id="successMessage" class="success-message hidden">
+                <div class="success-icon">✓</div>
+                <h3>Attendance Marked!</h3>
+                <p>Your attendance has been recorded on the blockchain</p>
+                <p class="tx-hash">TX: <span id="txHash"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Session Overlay -->
+    <div id="sessionOverlay" class="overlay">
+        <div class="overlay-content session-content">
+            <button class="close-btn" onclick="closeSession()">✕</button>
+            <h2>Active Attendance Session</h2>
+            <div class="session-info-grid">
+                <div class="session-info-card">
+                    <div class="qr-container">
+                        <canvas id="qrCodeCanvas"></canvas>
+                        <div class="qr-timer">
+                            <div class="timer-progress" id="qrTimerProgress"></div>
+                            <span id="qrTimerText">30s</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="session-info-card">
+                    <h3>Session Details</h3>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <span class="info-label">Session ID:</span>
+                            <span class="info-value" id="sessionId"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Course:</span>
+                            <span class="info-value" id="sessionCourse"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Beacon Status:</span>
+                            <span class="status-badge status-success">✓ Active</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">GPS Zone:</span>
+                            <span class="status-badge status-success">✓ Verified</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Students Present:</span>
+                            <span class="info-value student-count" id="studentCount">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="realtime-attendance">
+                <h3>Real-time Attendance</h3>
+                <div class="attendance-stream" id="attendanceStream">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Blockchain Explorer Modal -->
+    <div id="blockchainModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeBlockchainModal()">✕</button>
+            <h2>🔗 Blockchain Transaction Details</h2>
+            <div class="blockchain-details">
+                <div class="detail-row">
+                    <span class="detail-label">Block Number:</span>
+                    <span class="detail-value" id="blockNumber"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Transaction Hash:</span>
+                    <span class="detail-value hash" id="modalTxHash"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Timestamp:</span>
+                    <span class="detail-value" id="txTimestamp"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Student Address:</span>
+                    <span class="detail-value hash" id="studentAddress"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Smart Contract:</span>
+                    <span class="detail-value">AttendanceVerification.sol</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Function Called:</span>
+                    <span class="detail-value">markAttendance()</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Gas Used:</span>
+                    <span class="detail-value" id="gasUsed"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Status:</span>
+                    <span class="status-badge status-success">✓ Confirmed</span>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="closeBlockchainModal()">View Full Explorer</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="./index_files/app.js.download"></script>
+
+<span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span><span id="PING_CONTENT_DLS_POPUP" style="display: none;"></span><div style="background-color: transparent; border: none; bottom: 15px; display: block; margin: 0px; opacity: 1; padding: 0px; position: fixed; right: 15px; z-index: 2147483647;"><template shadowrootmode="closed"><style>/*!
+ * 
+ *     MCAFEE RESTRICTED CONFIDENTIAL
+ *     Copyright (c) 2025 McAfee, LLC
+ *
+ *     The source code contained or described herein and all documents related
+ *     to the source code ("Material") are owned by McAfee or its
+ *     suppliers or licensors. Title to the Material remains with McAfee
+ *     or its suppliers and licensors. The Material contains trade
+ *     secrets and proprietary and confidential information of McAfee or its
+ *     suppliers and licensors. The Material is protected by worldwide copyright
+ *     and trade secret laws and treaty provisions. No part of the Material may
+ *     be used, copied, reproduced, modified, published, uploaded, posted,
+ *     transmitted, distributed, or disclosed in any way without McAfee's prior
+ *     express written permission.
+ *
+ *     No license under any patent, copyright, trade secret or other intellectual
+ *     property right is granted to or conferred upon you by disclosure or
+ *     delivery of the Materials, either expressly, by implication, inducement,
+ *     estoppel or otherwise. Any license under such intellectual property rights
+ *     must be expressed and approved by McAfee in writing.
+ *
+ */
+@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Thin.ttf") format("truetype");font-weight:100;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ThinItalic.ttf") format("truetype");font-weight:100;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ExtraLight.ttf") format("truetype");font-weight:200;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ExtraLightItalic.ttf") format("truetype");font-weight:200;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Light.ttf") format("truetype");font-weight:300;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-LightItalic.ttf") format("truetype");font-weight:300;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Regular.ttf") format("truetype");font-weight:400;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Italic.ttf") format("truetype");font-weight:400;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Medium.ttf") format("truetype");font-weight:500;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-MediumItalic.ttf") format("truetype");font-weight:500;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-SemiBold.ttf") format("truetype");font-weight:600;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-SemiBoldItalic.ttf") format("truetype");font-weight:600;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Bold.ttf") format("truetype");font-weight:700;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-BoldItalic.ttf") format("truetype");font-weight:700;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ExtraBold.ttf") format("truetype");font-weight:800;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-ExtraBoldItalic.ttf") format("truetype");font-weight:800;font-style:italic}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-Black.ttf") format("truetype");font-weight:900;font-style:normal}@font-face{font-family:"McAfeePoppins";src:url("../../../fonts/Poppins-BlackItalic.ttf") format("truetype");font-weight:900;font-style:italic}*{border:0;box-sizing:border-box;font:inherit;font-family:"McAfeePoppins",Helvetica,Arial;font-size:100%;margin:0;padding:0;vertical-align:baseline;outline:none}article,aside,details,figcaption,figure,footer,header,hgroup,menu,nav,section{display:block}html,body{background-color:#f5f6fa;font-family:"McAfeePoppins",Helvetica,Arial;line-height:1;height:100%;width:100%}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:after,blockquote:before,q:after,q:before{content:"";content:none}table{border-collapse:collapse;border-spacing:0}b{font-weight:bold}img{display:block}.dls__container{align-items:center;display:flex;margin:0 auto;margin-top:50px;position:relative}.dls__popup__expanded{align-items:center;overflow:hidden;border-radius:100px;cursor:pointer;display:flex;left:0;padding:15px;position:absolute;height:95px;width:383px;background-color:#fff;transition:all .3s ease-in-out}.dls__popup__expanded .dls__icon{height:65px;width:73px}.content{margin-left:12px}.content .content__images{display:flex;align-items:center;width:250px}.content .content__images .seperator__line{margin-left:5px;margin-right:10px}.content .content__images #dls_close_icon{cursor:pointer;margin-left:auto;margin-right:0px}.content p{font-family:"McAfeePoppins",Helvetica,Arial;font-weight:"400";font-size:14px;line-height:20px;margin-top:8px;color:#4258ff;width:250px;cursor:pointer}.shield{overflow:hidden;box-shadow:0px 2px 4px 0px rgba(33,41,52,.12),0px -1px 2px 0px rgba(0,0,0,.08);align-items:center;border-radius:100px;bottom:0;display:flex;height:95px;justify-content:center;position:absolute;right:0;width:383px;transition:all .3s ease-in-out}.shield__circle{display:flex;justify-content:center;align-items:center;width:55px;height:55px;background-color:#c01818;transition:all .6s ease-in-out .2s;z-index:1;opacity:0}
+
+/*# sourceMappingURL=../sourceMap/chrome/css/download_scan_popup.css.map*/</style><div class="dls__container">
+  <div class="shield" style="background: transparent; opacity: 0.1; display: none;">
+    <div class="shield__circle" style="opacity: 1;">
+      <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/mcafee_logo_white.svg?secret=u06g86" x-mcsrc="" id="dls_ballon_icon" x-mcsrcparsed="true">
+    </div>
+    <div class="dls__popup__expanded" style="opacity: 0;">
+      <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/download_scan_icon.svg?secret=u06g86" x-mcsrc="" class="dls__icon" x-mcsrcparsed="true">
+      <div class="content">
+        <div class="content__images">
+          <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/mcafee_logo_red.svg?secret=u06g86" x-mcsrc="" id="dls_mcafee_logo" x-mcsrcparsed="true">
+          <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/seperator_line.svg?secret=u06g86" x-mcsrc="" class="seperator__line" x-mcsrcparsed="true">
+          <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/webadvisor.svg?secret=u06g86" x-mcsrc="" x-mcsrcparsed="true">
+          <img src="chrome-extension://fheoggkfdfchfphceeifdbepaooicaho/images/download_scan/close-outline.svg?secret=u06g86" x-mcsrc="" id="dls_close_icon" x-mcsrcparsed="true">
+        </div>
+        <p id="download_scan_popup_expanded_descriptions">Your download's being scanned. We'll let you know if there's an issue.</p>
+      </div>
+    </div>
+  </div>
+</div><style>/*!
+ * 
+ *     MCAFEE RESTRICTED CONFIDENTIAL
+ *     Copyright (c) 2025 McAfee, LLC
+ *
+ *     The source code contained or described herein and all documents related
+ *     to the source code ("Material") are owned by McAfee or its
+ *     suppliers or licensors. Title to the Material remains with McAfee
+ *     or its suppliers and licensors. The Material contains trade
+ *     secrets and proprietary and confidential information of McAfee or its
+ *     suppliers and licensors. The Material is protected by worldwide copyright
+ *     and trade secret laws and treaty provisions. No part of the Material may
+ *     be used, copied, reproduced, modified, published, uploaded, posted,
+ *     transmitted, distributed, or disclosed in any way without McAfee's prior
+ *     express written permission.
+ *
+ *     No license under any patent, copyright, trade secret or other intellectual
+ *     property right is granted to or conferred upon you by disclosure or
+ *     delivery of the Materials, either expressly, by implication, inducement,
+ *     estoppel or otherwise. Any license under such intellectual property rights
+ *     must be expressed and approved by McAfee in writing.
+ *
+ */
+.mc-interactive-balloon{position:absolute;right:-50px;bottom:8px;box-shadow:rgba(0,0,0,.12) 0px 0px 10px;height:40px;width:40px;background:#1671ee;border-radius:20px;display:flex;justify-content:center;align-items:center}
+
+/*# sourceMappingURL=../sourceMap/chrome/css/interactive_balloon.css.map*/</style></template></div></body></html>
